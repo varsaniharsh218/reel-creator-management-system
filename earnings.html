@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Earnings | Reel Creator Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo-section">
+                <h2>🎬 Reel Creator</h2>
+                <p>Management System</p>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item">
+                    📊 Dashboard
+                </a>
+
+                <a href="clients.html" class="menu-item">
+                    👥 Clients
+                </a>
+
+                <a href="projects.html" class="menu-item">
+                    🎬 Projects
+                </a>
+
+                <a href="earnings.html" class="menu-item active">
+                    💰 Earnings
+                </a>
+
+            </nav>
+
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="top-header">
+                <div>
+                    <h1>💰 Earnings Overview</h1>
+                    <p>Track your income and pending payments.</p>
+                </div>
+            </div>
+
+            <!-- Earnings Cards -->
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h2 id="totalEarnings">₹0</h2>
+                    <p>Total Earnings</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="completedEarnings">₹0</h2>
+                    <p>Completed Earnings</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="pendingPayments">₹0</h2>
+                    <p>Pending Payments</p>
+                </div>
+
+            </div>
+
+            <!-- Earnings List -->
+            <div class="welcome-card">
+
+                <h2>📋 Project Earnings</h2>
+
+                <div id="earningsList">
+                    <p>No earnings data found.</p>
+                </div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script>
+        /* =========================
+   LOGIN CHECK
+========================= */
+
+if(localStorage.getItem("isLoggedIn") !== "true"){
+    window.location.href = "index.html";
+}
+
+/* =========================
+   GET PROJECTS DATA
+========================= */
+
+const projects = JSON.parse(localStorage.getItem("projects")) || [];
+
+const earningsList = document.getElementById("earningsList");
+
+let totalEarnings = 0;
+let completedEarnings = 0;
+let pendingPayments = 0;
+
+/* =========================
+   NO PROJECTS FOUND
+========================= */
+
+if(projects.length === 0){
+
+    earningsList.innerHTML = `
+        <p>No earnings data found.</p>
+    `;
+}
+
+/* =========================
+   CALCULATE EARNINGS
+========================= */
+
+projects.forEach(project => {
+
+    const amount = Number(project.amount) || 0;
+
+    totalEarnings += amount;
+
+    if(project.status === "Completed"){
+        completedEarnings += amount;
+    }
+
+    if(project.status === "Pending"){
+        pendingPayments += amount;
+    }
+
+    earningsList.innerHTML += `
+        <div class="earning-item">
+
+            <div>
+                <h3>${project.title}</h3>
+
+                <p>👤 ${project.client}</p>
+            </div>
+
+            <div>
+                <p>💰 ₹${amount.toLocaleString("en-IN")}</p>
+
+                <p>📌 ${project.status}</p>
+            </div>
+
+        </div>
+    `;
+});
+
+/* =========================
+   UPDATE CARDS
+========================= */
+
+document.getElementById("totalEarnings").textContent =
+    "₹" + totalEarnings.toLocaleString("en-IN");
+
+document.getElementById("completedEarnings").textContent =
+    "₹" + completedEarnings.toLocaleString("en-IN");
+
+document.getElementById("pendingPayments").textContent =
+    "₹" + pendingPayments.toLocaleString("en-IN");
+
+/* =========================
+   LOGOUT
+========================= */
+
+function logout(){
+    localStorage.removeItem("isLoggedIn");
+    window.location.href = "index.html";
+}
+    </script>
+
+</body>
+</html>

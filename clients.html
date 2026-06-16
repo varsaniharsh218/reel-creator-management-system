@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clients | Reel Creator Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+
+        <div class="dashboard-header">
+            <h1>👥 Client Management</h1>
+
+            <button class="logout-btn" onclick="goDashboard()">
+                Dashboard
+            </button>
+        </div>
+
+        <!-- Add Client -->
+        <div class="welcome-card">
+
+            <h2>Add New Client</h2>
+
+            <form id="clientForm">
+
+                <input type="text"
+                       id="clientName"
+                       placeholder="Client Name"
+                       required>
+
+                <input type="text"
+                       id="clientPhone"
+                       placeholder="Mobile Number"
+                       required>
+
+                <input type="email"
+                       id="clientEmail"
+                       placeholder="Email Address"
+                       required>
+
+                <button type="submit"
+                        class="add-btn">
+                    Add Client
+                </button>
+
+            </form>
+
+        </div>
+
+        <!-- Client List -->
+        <div class="welcome-card">
+
+            <h2>Client List</h2>
+
+            <div class="search-box">
+                <input
+                     type="text"  
+                     id="searchClient"
+                     placeholder="🔍 Search Client...">
+            </div>
+
+            <div id="clientList"></div>
+
+        </div>
+
+    </div>
+
+    <script src="clients.js"></script>
+
+</body>
+</html>

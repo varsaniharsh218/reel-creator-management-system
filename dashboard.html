@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Reel Creator Management System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="logo-section">
+                <h2>🎬 Reel Creator</h2>
+                <p>Management System</p>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="dashboard.html" class="menu-item active">
+                    📊 Dashboard
+                </a>
+
+                <a href="clients.html" class="menu-item">
+                    👥 Clients
+                </a>
+
+                <a href="calendar.html" class="menu-item">
+                    📅 Calendar
+                </a>
+
+                <a href="projects.html" class="menu-item">
+                    🎬 Projects
+                </a>
+
+                <a href="earnings.html" class="menu-item">
+                    💰 Earnings
+                </a>
+
+            </nav>
+
+            <button class="logout-btn" onclick="logout()">
+                🚪 Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+
+            <div class="top-header">
+
+                <div>
+                    <h1>Welcome Back,Udyansh 👋</h1>
+                    <p>Manage your editing business professionally.</p>
+                </div>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-container">
+
+                <div class="stat-card">
+                    <h2 id="totalClients">0</h2>
+                    <p>Total Clients</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="totalProjects">0</h2>
+                    <p>Total Projects</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="pendingProjects">0</h2>
+                    <p>Pending Projects</p>
+                </div>
+
+                <div class="stat-card">
+                    <h2 id="totalEarnings">₹0</h2>
+                    <p>Total Earnings</p>
+                </div>
+
+            </div>
+
+            <!-- Welcome Card -->
+            <div class="welcome-card">
+                <h2>🎉 Dashboard Overview</h2>
+
+                <p>
+                    From here you can manage clients,
+                    projects and track your earnings.
+                </p>
+            </div>
+
+        </main>
+
+    </div>
+
+    
+  <script src="dashboard.js"></script>
+    
+
+</body>
+</html>

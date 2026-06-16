@@ -1,0 +1,1383 @@
+/* =========================
+   AURORA THEME - PART 1
+   Basic Setup + Animated Background
+========================= */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+body{
+    min-height: 100vh;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    position: relative;
+    color: #ffffff;
+
+    /* Aurora Gradient */
+    background: linear-gradient(
+        -45deg,
+        #0f172a,
+        #8B5CF6,
+        #3B82F6,
+        #EC4899,
+        #06B6D4,
+        #0f172a
+    );
+
+    background-size: 400% 400%;
+    animation: auroraFlow 15s ease infinite;
+}
+
+/* Login Page Center */
+.login-page{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Floating Animations */
+@keyframes floatGlow1{
+    from{
+        transform: translate(0, 0);
+    }
+
+    to{
+        transform: translate(80px, 60px);
+    }
+}
+
+@keyframes floatGlow2{
+    from{
+        transform: translate(0, 0);
+    }
+
+    to{
+        transform: translate(-80px, -60px);
+    }
+}
+
+/* =========================
+   AURORA THEME - PART 2
+   Glass Login Card
+========================= */
+
+.login-container{
+    position: relative;
+    z-index: 10;
+
+    width: 420px;
+    padding: 45px 35px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 28px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.35),
+        0 0 25px rgba(139, 92, 246, 0.25),
+        0 0 45px rgba(59, 130, 246, 0.18);
+
+    text-align: center;
+
+    animation: cardFloat 4s ease-in-out infinite;
+}
+
+/* Floating Card Animation */
+@keyframes cardFloat{
+    0%{
+        transform: translateY(0);
+    }
+
+    50%{
+        transform: translateY(-12px);
+    }
+
+    100%{
+        transform: translateY(0);
+    }
+}
+
+/* Heading */
+.login-container h1{
+    background: linear-gradient(90deg,#8B5CF6,#3B82F6,#EC4899,#06B6D4);
+    background-size: 300% 300%;
+
+    background-clip: text;
+    -webkit-background-clip: text;
+
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes textGlow{
+    0%{
+        background-position: 0% 50%;
+    }
+
+    50%{
+        background-position: 100% 50%;
+    }
+
+    100%{
+        background-position: 0% 50%;
+    }
+}
+
+.login-container h2{
+    margin-top: 10px;
+    margin-bottom: 30px;
+
+    color: rgba(255,255,255,0.8);
+
+    font-size: 17px;
+    font-weight: 400;
+    letter-spacing: 1px;
+}
+/* =========================
+   AURORA THEME - PART 3
+   Premium Input Fields
+========================= */
+
+/* Form */
+#loginForm{
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Input Fields */
+.login-container input{
+    width: 100%;
+    padding: 16px 20px;
+
+    background: rgba(255, 255, 255, 0.08);
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    border-radius: 16px;
+
+    color: #ffffff;
+    font-size: 15px;
+
+    outline: none;
+
+    transition: all 0.4s ease;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+/* Placeholder */
+.login-container input::placeholder{
+    color: rgba(255, 255, 255, 0.60);
+}
+
+/* Focus Effect */
+.login-container input:focus{
+    border-color: #06B6D4;
+
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 0 15px rgba(6, 182, 212, 0.35),
+        0 0 30px rgba(139, 92, 246, 0.25);
+}
+
+/* Hover Effect */
+.login-container input:hover{
+    border-color: rgba(255,255,255,0.30);
+}
+
+/* Error Message */
+#error{
+    margin-top: 10px;
+
+    color: #FFB4B4;
+
+    font-size: 14px;
+
+    min-height: 20px;
+}
+
+/* Smooth Input Animation */
+.login-container input{
+    animation: inputFade 0.8s ease;
+}
+
+@keyframes inputFade{
+    from{
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to{
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================
+   AURORA THEME - PART 4
+   Premium Animated Button
+========================= */
+
+.login-container button{
+    position: relative;
+    overflow: hidden;
+
+    width: 100%;
+    padding: 16px;
+
+    border: none;
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: 1px;
+
+    color: #ffffff;
+
+    background: linear-gradient(
+        135deg,
+        #8B5CF6,
+        #3B82F6,
+        #EC4899,
+        #06B6D4
+    );
+
+    background-size: 300% 300%;
+
+    animation: buttonGradient 6s ease infinite;
+
+    transition: all 0.4s ease;
+
+    box-shadow:
+        0 10px 25px rgba(139, 92, 246, 0.35),
+        0 0 20px rgba(59, 130, 246, 0.25);
+}
+
+/* Gradient Animation */
+@keyframes buttonGradient{
+    0%{
+        background-position: 0% 50%;
+    }
+
+    50%{
+        background-position: 100% 50%;
+    }
+
+    100%{
+        background-position: 0% 50%;
+    }
+}
+
+/* Shine Effect */
+.login-container button::before{
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -120%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,0.45),
+        transparent
+    );
+
+    transform: skewX(-25deg);
+
+    transition: 0.8s;
+}
+
+/* Hover Shine */
+.login-container button:hover::before{
+    left: 150%;
+}
+
+/* Hover Animation */
+.login-container button:hover{
+    transform: translateY(-5px) scale(1.02);
+
+    box-shadow:
+        0 15px 35px rgba(139, 92, 246, 0.45),
+        0 0 35px rgba(6, 182, 212, 0.35);
+}
+
+/* Click Animation */
+.login-container button:active{
+    transform: translateY(-1px) scale(0.98);
+}
+
+/* =========================
+   AURORA THEME - PART 5
+   Floating Particles & Stars
+========================= */
+
+/* Small Floating Particles */
+.login-container::before{
+    content: "";
+
+    position: absolute;
+
+    width: 12px;
+    height: 12px;
+
+    top: 25px;
+    right: 35px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    box-shadow:
+        -80px 50px rgba(255,255,255,0.8),
+        90px 100px rgba(6,182,212,0.8),
+        -120px 150px rgba(236,72,153,0.7),
+        60px 180px rgba(139,92,246,0.7),
+        -40px 220px rgba(255,255,255,0.6);
+
+    animation: sparkle 4s ease-in-out infinite alternate;
+}
+
+/* Tiny Stars */
+.login-container::after{
+    content: "";
+
+    position: absolute;
+
+    width: 6px;
+    height: 6px;
+
+    top: 60px;
+    left: 45px;
+
+    border-radius: 50%;
+
+    background: rgba(255,255,255,0.9);
+
+    box-shadow:
+        120px 30px rgba(255,255,255,0.8),
+        200px 90px rgba(6,182,212,0.8),
+        40px 170px rgba(236,72,153,0.8),
+        220px 210px rgba(139,92,246,0.8);
+
+    animation: twinkle 2.5s ease-in-out infinite;
+}
+
+/* Particle Floating Animation */
+@keyframes sparkle{
+    0%{
+        transform: translateY(0px) scale(1);
+        opacity: 0.6;
+    }
+
+    50%{
+        transform: translateY(-10px) scale(1.15);
+        opacity: 1;
+    }
+
+    100%{
+        transform: translateY(8px) scale(0.9);
+        opacity: 0.7;
+    }
+}
+
+/* Star Twinkle Animation */
+@keyframes twinkle{
+    0%{
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    50%{
+        opacity: 1;
+        transform: scale(1.4);
+    }
+
+    100%{
+        opacity: 0.4;
+        transform: scale(1);
+    }
+}
+
+/* =========================
+   AURORA THEME - PART 6
+   Responsive + Final Polish
+========================= */
+
+/* Smooth Scrolling */
+html{
+    scroll-behavior: smooth;
+}
+
+/* Text Selection */
+::selection{
+    background: rgba(139, 92, 246, 0.5);
+    color: #ffffff;
+}
+
+/* Better Button & Input Rendering */
+button,
+input{
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Tablet Devices */
+@media (max-width: 768px){
+
+    .login-container{
+        width: 90%;
+        max-width: 420px;
+
+        padding: 35px 25px;
+    }
+
+    .login-container h1{
+        font-size: 32px;
+    }
+
+    .login-container h2{
+        font-size: 15px;
+    }
+
+    .login-container input{
+        padding: 14px 16px;
+        font-size: 14px;
+    }
+
+    .login-container button{
+        padding: 14px;
+        font-size: 15px;
+    }
+}
+
+/* Mobile Devices */
+@media (max-width: 480px){
+
+    body{
+        padding: 20px;
+    }
+
+    .login-container{
+        width: 100%;
+        border-radius: 24px;
+
+        padding: 30px 20px;
+    }
+
+    .login-container h1{
+        font-size: 28px;
+    }
+
+    .login-container h2{
+        font-size: 14px;
+        margin-bottom: 25px;
+    }
+
+    .login-container input{
+        padding: 13px 15px;
+        border-radius: 14px;
+    }
+
+    .login-container button{
+        padding: 13px;
+        border-radius: 14px;
+    }
+
+    /* Extra particles hide on small screens */
+    .login-container::before,
+    .login-container::after{
+        display: none;
+    }
+}
+
+/* Large Screens */
+@media (min-width: 1200px){
+
+    .login-container{
+        transform: scale(1.03);
+    }
+}
+
+/* Reduce Motion Accessibility */
+@media (prefers-reduced-motion: reduce){
+
+    *,
+    *::before,
+    *::after{
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* =========================
+   DASHBOARD STYLE
+========================= */
+
+.dashboard-container{
+    width: 100%;
+    max-width: 1200px;
+    padding: 30px;
+    position: relative;
+    z-index: 10;
+}
+
+.dashboard-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.dashboard-header h1{
+    color: #ffffff;
+    font-size: 32px;
+}
+
+.logout-btn{
+    padding: 12px 22px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #8B5CF6,
+        #3B82F6,
+        #EC4899,
+        #06B6D4
+    );
+
+    background-size: 300% 300%;
+    animation: buttonGradient 6s ease infinite;
+}
+
+.stats-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 25px;
+}
+
+.stat-card,
+.welcome-card{
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.15);
+
+    border-radius: 24px;
+
+    backdrop-filter: blur(20px);
+
+    padding: 30px;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.25);
+
+    color: white;
+}
+
+.stat-card h2{
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.stat-card p{
+    color: rgba(255,255,255,0.75);
+}
+
+.welcome-card{
+    margin-top: 35px;
+}
+
+.welcome-card h2{
+    margin-bottom: 12px;
+}
+
+/* CLIENT FORM */
+
+#clientForm{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#clientForm input{
+    padding: 14px;
+    border: none;
+    border-radius: 14px;
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    outline: none;
+}
+
+.add-btn,
+.delete-btn{
+    padding: 12px 18px;
+
+    border: none;
+
+    border-radius: 12px;
+
+    cursor: pointer;
+
+    color: white;
+
+    background: linear-gradient(
+        135deg,
+        #8B5CF6,
+        #3B82F6,
+        #EC4899,
+        #06B6D4
+    );
+
+    background-size: 300% 300%;
+
+    animation: buttonGradient 6s ease infinite;
+}
+
+.client-card{
+    margin-top: 20px;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    border: 1px solid rgba(255,255,255,0.12);
+}
+
+.client-card h3{
+    margin-bottom: 10px;
+}
+
+.client-card p{
+    margin: 6px 0;
+}
+
+/* PROJECTS */
+
+#projectForm{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+#projectForm input,
+#projectForm select{
+    padding: 14px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    outline: none;
+}
+
+#projectForm select option{
+    background: #1a1a1a;
+    color: white;
+}
+
+.project-card{
+    margin-top: 20px;
+
+    padding: 20px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    color: white;
+}
+
+.project-card h3{
+    margin-bottom: 10px;
+}
+
+.project-card p{
+    margin: 8px 0;
+}
+
+/* =========================
+   PROFESSIONAL DASHBOARD
+========================= */
+
+/* Layout */
+.dashboard-layout{
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+
+.sidebar{
+    width: 270px;
+    padding: 30px 20px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: rgba(255,255,255,0.08);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    border-right: 1px solid rgba(255,255,255,0.12);
+
+    box-shadow:
+        0 8px 30px rgba(0,0,0,0.25);
+}
+
+/* Logo */
+.logo-section{
+    margin-bottom: 35px;
+}
+
+.logo-section h2{
+    color: #ffffff;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.logo-section p{
+    color: rgba(255,255,255,0.7);
+    font-size: 14px;
+}
+
+/* Menu */
+.sidebar-menu{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Menu Item */
+.menu-item{
+    text-decoration: none;
+
+    color: #ffffff;
+
+    padding: 15px 18px;
+
+    border-radius: 16px;
+
+    background: rgba(255,255,255,0.05);
+
+    transition: all 0.3s ease;
+}
+
+/* Hover */
+.menu-item:hover{
+    transform: translateX(6px);
+
+    background: linear-gradient(
+        135deg,
+        #8B5CF6,
+        #3B82F6,
+        #EC4899,
+        #06B6D4
+    );
+
+    background-size: 300% 300%;
+
+    animation: buttonGradient 6s ease infinite;
+
+    box-shadow:
+        0 10px 25px rgba(139,92,246,0.35);
+}
+
+/* Active Link */
+.menu-item.active{
+    background: linear-gradient(
+        135deg,
+        #8B5CF6,
+        #3B82F6,
+        #EC4899,
+        #06B6D4
+    );
+
+    background-size: 300% 300%;
+
+    animation: buttonGradient 6s ease infinite;
+}
+
+/* Logout */
+.logout-btn{
+    margin-top: auto;
+
+    border: none;
+
+    padding: 15px;
+
+    border-radius: 16px;
+
+    cursor: pointer;
+
+    color: white;
+
+    font-weight: 600;
+
+    background: linear-gradient(
+        135deg,
+        #EC4899,
+        #8B5CF6
+    );
+
+    transition: 0.3s;
+}
+
+.logout-btn:hover{
+    transform: translateY(-4px);
+
+    box-shadow:
+        0 12px 25px rgba(236,72,153,0.35);
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content{
+    flex: 1;
+    padding: 40px;
+}
+
+.top-header h1{
+    color: white;
+    font-size: 34px;
+}
+
+.top-header p{
+    color: rgba(255,255,255,0.7);
+
+    margin-top: 8px;
+
+    margin-bottom: 35px;
+}
+
+/* =========================
+   STAT CARDS
+========================= */
+
+.stats-container{
+    display: grid;
+
+    grid-template-columns:
+        repeat(auto-fit, minmax(220px,1fr));
+
+    gap: 25px;
+}
+
+.stat-card{
+    padding: 30px;
+
+    border-radius: 24px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(20px);
+
+    transition: 0.3s;
+}
+
+.stat-card:hover{
+    transform: translateY(-8px);
+
+    box-shadow:
+        0 15px 35px rgba(0,0,0,0.25);
+}
+
+.stat-card h2{
+    color: white;
+
+    font-size: 38px;
+
+    margin-bottom: 10px;
+}
+
+.stat-card p{
+    color: rgba(255,255,255,0.75);
+}
+
+/* =========================
+   WELCOME CARD
+========================= */
+
+.welcome-card{
+    margin-top: 35px;
+
+    padding: 30px;
+
+    border-radius: 24px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(20px);
+}
+
+.welcome-card h2{
+    color: white;
+    margin-bottom: 12px;
+}
+
+.welcome-card p{
+    color: rgba(255,255,255,0.75);
+}
+
+/* =========================
+   EARNINGS PAGE STYLES
+========================= */
+
+/* Earnings List */
+#earningsList{
+    margin-top: 25px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/* Earning Item Card */
+.earning-item{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 22px;
+
+    border-radius: 20px;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    transition: all 0.3s ease;
+}
+
+/* Hover Effect */
+.earning-item:hover{
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 15px 30px rgba(0,0,0,0.25),
+        0 0 20px rgba(139,92,246,0.20);
+}
+
+/* Left Side */
+.earning-item h3{
+    color: #ffffff;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.earning-item p{
+    color: rgba(255,255,255,0.75);
+    margin: 4px 0;
+}
+
+/* Right Side */
+.earning-item div:last-child{
+    text-align: right;
+}
+
+/* Empty State */
+#earningsList p{
+    color: rgba(255,255,255,0.7);
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 768px){
+
+    .earning-item{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .earning-item div:last-child{
+        text-align: left;
+    }
+}
+
+/* =========================
+   SEARCH BOX
+========================= */
+
+.search-box{
+    margin: 20px 0;
+}
+
+.search-box input{
+    width: 100%;
+
+    padding: 14px 18px;
+
+    border: none;
+
+    border-radius: 14px;
+
+    outline: none;
+
+    color: white;
+
+    background: rgba(255,255,255,0.08);
+
+    border: 1px solid rgba(255,255,255,0.12);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.search-box input::placeholder{
+    color: rgba(255,255,255,0.6);
+}
+
+.client-actions{
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+input[type="date"]{
+    width: 100%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.08);
+    color: white;
+    backdrop-filter: blur(20px);
+}
+
+.project-actions{
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.project-card p{
+    margin: 8px 0;
+}
+
+/* Login Form Fix */
+#loginForm input{
+    width: 100%;
+    padding: 15px;
+    margin: 12px 0;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 15px;
+
+    background: rgba(255,255,255,0.18) !important;
+
+    color: white;
+    font-size: 16px;
+
+    outline: none;
+
+    position: relative;
+    z-index: 10;
+
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+}
+
+#loginForm input::placeholder{
+    color: rgba(255,255,255,0.75);
+}
+
+#loginForm button{
+    position: relative;
+    z-index: 10;
+}
+
+#loginForm{
+    position: relative;
+    z-index: 10;
+}
+
+#loginForm input:focus{
+    border-color: #8B5CF6;
+    box-shadow: 0 0 20px rgba(139,92,246,0.5);
+}
+
+/* Login Form Spacing Fix */
+#loginForm{
+    width: 90%;
+    padding: 20px;
+}
+
+#loginForm input{
+    width: 100%;
+    display: block;
+    margin: 15px 0;
+    padding: 15px 20px;
+    box-sizing: border-box;
+}
+
+/* =========================
+   CALENDAR V2.1
+========================= */
+
+/* Calendar Header */
+.calendar-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.calendar-header h3{
+    font-size: 24px;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* Week Days */
+.weekdays{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.weekdays div{
+    text-align: center;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(15px);
+
+    padding: 12px;
+    border-radius: 12px;
+}
+
+/* Calendar Days */
+#calendarDays{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+/* Day Box */
+.calendar-day{
+    min-height: 70px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255,255,255,0.08);
+    backdrop-filter: blur(20px);
+
+    border: 1px solid rgba(255,255,255,0.10);
+    border-radius: 16px;
+
+    color: white;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: 0.3s;
+}
+
+/* Hover Effect */
+.calendar-day:hover{
+    transform: translateY(-4px);
+
+    background: rgba(255,255,255,0.15);
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+/* Selected Date */
+.calendar-day.selected{
+    background: linear-gradient(
+        135deg,
+        #8B5CF6,
+        #EC4899
+    );
+
+    border: none;
+
+    box-shadow: 0 0 25px rgba(139,92,246,0.6);
+}
+
+/* Today's Date */
+.calendar-day.today{
+    border: 2px solid #06B6D4;
+}
+
+/* Empty Boxes */
+.calendar-day.empty{
+    visibility: hidden;
+}
+
+/* Notes Area */
+#noteText{
+    width: 100%;
+
+    margin-top: 15px;
+    padding: 15px;
+
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.15);
+
+    background: rgba(255,255,255,0.08);
+
+    color: white;
+
+    resize: vertical;
+    min-height: 120px;
+
+    outline: none;
+
+    backdrop-filter: blur(15px);
+}
+
+#noteText::placeholder{
+    color: rgba(255,255,255,0.65);
+}
+
+/* Selected Date Text */
+#selectedDate{
+    font-weight: 600;
+    color: #06B6D4;
+}
+
+/* Save Button */
+#saveNoteBtn{
+    margin-top: 15px;
+    width: 100%;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px){
+
+    .calendar-header{
+        flex-direction: column;
+    }
+
+    .calendar-day{
+        min-height: 55px;
+        font-size: 14px;
+    }
+
+    .weekdays div{
+        padding: 8px;
+        font-size: 13px;
+    }
+
+}
+
+.note-dot{
+    width: 8px;
+    height: 8px;
+
+    background: #EC4899;
+
+    border-radius: 50%;
+
+    position: absolute;
+
+    bottom: 8px;
+    right: 8px;
+}
+
+.calendar-day{
+    position: relative;
+}
+
+/* Top Buttons */
+.top-buttons{
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 20px;
+}
+
+.top-buttons .add-btn{
+    width: auto;
+    padding: 12px 25px;
+}
+
+/* Page Header */
+.page-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.page-header h2{
+    margin: 0;
+}
+
+.page-header .add-btn{
+    width: auto;
+    padding: 12px 25px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px){
+
+    .page-header{
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-header .add-btn{
+        width: 100%;
+    }
+
+}
+
